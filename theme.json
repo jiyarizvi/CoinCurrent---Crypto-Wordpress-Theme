@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": true,
+    "color": {
+      "custom": true
+    },
+    "layout": {
+      "contentSize": "800px",
+      "wideSize": "1280px"
+    },
+    "typography": {
+      "customLineHeight": true,
+      "fontFamilies": [
+        {
+          "slug": "inter",
+          "name": "Inter",
+          "fontFamily": "Inter, sans-serif"
+        }
+      ]
+    }
+  }
+}
