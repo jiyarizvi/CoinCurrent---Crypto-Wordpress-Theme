@@ -393,3 +393,180 @@ add_action(
 	'rest_api_init',
 	'cc_register_market_routes'
 );
+
+/**
+ * Market data endpoint.
+ *
+ * @return WP_REST_Response|WP_Error
+ */
+function cc_rest_markets() {
+
+	$cached = get_transient( 'cc_market_data' );
+
+	if ( false !== $cached ) {
+		return rest_ensure_response( $cached );
+	}
+
+	$url = 'https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,binancecoin,ripple,dogecoin&vs_currencies=usd&include_24hr_change=true';
+
+	$response = wp_safe_remote_get(
+		$url,
+		array(
+			'timeout' => 8,
+			'headers' => array(
+				'Accept' => 'application/json',
+			),
+		)
+	);
+
+	if (
+		is_wp_error( $response ) ||
+		200 !== wp_remote_retrieve_response_code( $response )
+	) {
+		return new WP_Error(
+			'cc_market_unavailable',
+			__( 'Market data is temporarily unavailable.', 'coincurrent' ),
+			array(
+				'status' => 503,
+			)
+		);
+	}
+
+	$data = json_decode(
+		wp_remote_retrieve_body( $response ),
+		true
+	);
+
+	$map = array(
+		'BTC'  => 'bitcoin',
+		'ETH'  => 'ethereum',
+		'SOL'  => 'solana',
+		'BNB'  => 'binancecoin',
+		'XRP'  => 'ripple',
+		'DOGE' => 'dogecoin',
+	);
+
+	$result = array();
+
+	foreach ( $map as $symbol => $coin_id ) {
+
+		if ( isset( $data[ $coin_id ]['usd'] ) ) {
+
+			$result[ $symbol ] = array(
+				'price'  => (float) $data[ $coin_id ]['usd'],
+				'change' => isset(
+					$data[ $coin_id ]['usd_24h_change']
+				)
+					? (float) $data[ $coin_id ]['usd_24h_change']
+					: 0,
+			);
+		}
+	}
+
+	if ( empty( $result ) ) {
+
+		return new WP_Error(
+			'cc_market_invalid',
+			__( 'Market data is temporarily unavailable.', 'coincurrent' ),
+			array(
+				'status' => 503,
+			)
+		);
+	}
+
+	set_transient(
+		'cc_market_data',
+		$result,
+		MINUTE_IN_SECONDS
+	);
+
+	return rest_ensure_response( $result );
+}
+
+/**
+ * Fear & Greed endpoint.
+ *
+ * @return WP_REST_Response|WP_Error
+ */
+function cc_rest_fear_greed() {
+
+	$cached = get_transient(
+		'cc_fear_greed_data'
+	);
+
+	if ( false !== $cached ) {
+		return rest_ensure_response( $cached );
+	}
+
+	$response = wp_safe_remote_get(
+		'https://api.alternative.me/fng/?limit=1',
+		array(
+			'timeout' => 8,
+			'headers' => array(
+				'Accept' => 'application/json',
+			),
+		)
+	);
+
+	if (
+		is_wp_error( $response ) ||
+		200 !== wp_remote_retrieve_response_code( $response )
+	) {
+
+		return new WP_Error(
+			'cc_fng_unavailable',
+			__(
+				'Sentiment data is temporarily unavailable.',
+				'coincurrent'
+			),
+			array(
+				'status' => 503,
+			)
+		);
+	}
+
+	$data = json_decode(
+		wp_remote_retrieve_body( $response ),
+		true
+	);
+
+	if (
+		empty( $data['data'][0]['value'] ) ||
+		! is_numeric(
+			$data['data'][0]['value']
+		)
+	) {
+
+		return new WP_Error(
+			'cc_fng_invalid',
+			__(
+				'Sentiment data is temporarily unavailable.',
+				'coincurrent'
+			),
+			array(
+				'status' => 503,
+			)
+		);
+	}
+
+	$result = array(
+		'value' => min(
+			100,
+			max(
+				0,
+				(int) $data['data'][0]['value']
+			)
+		),
+		'label' => sanitize_text_field(
+			$data['data'][0]['value_classification'] ?? ''
+		),
+	);
+
+	set_transient(
+		'cc_fear_greed_data',
+		$result,
+		15 * MINUTE_IN_SECONDS
+	);
+
+	return rest_ensure_response( $result );
+}
