@@ -393,10 +393,3 @@ add_action(
 	'rest_api_init',
 	'cc_register_market_routes'
 );
-
-/* Keep your cc_rest_markets() and cc_rest_fear_greed()
-   functions exactly as they are now, but replace the
-   HTML link strings with plain URL strings:
-   https://api.coingecko.com/...
-   https://api.alternative.me/fng/?limit=1
-*/
