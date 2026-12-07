@@ -1,0 +1,22 @@
+body.rtl {
+	direction: rtl;
+	text-align: right;
+}
+
+body.rtl .primary-navigation ul {
+	flex-direction: row-reverse;
+}
+
+body.rtl .news-list-card {
+	grid-template-columns: 1fr 220px;
+}
+
+body.rtl .hero-layout {
+	direction: rtl;
+}
+
+body.rtl .newsletter-widget,
+body.rtl .widget,
+body.rtl .price-widget {
+	text-align: right;
+}
