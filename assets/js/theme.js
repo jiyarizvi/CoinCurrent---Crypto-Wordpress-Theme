@@ -17,6 +17,7 @@
 				if (event.key === 'Escape' && nav.classList.contains('is-open')) {
 					nav.classList.remove('is-open');
 					menuButton.setAttribute('aria-expanded', 'false');
+					menuButton.setAttribute('aria-label', 'Open navigation menu');
 					menuButton.focus();
 				}
 			});
@@ -80,7 +81,10 @@
 						node.textContent = data.label;
 					});
 					document.querySelectorAll('[data-fng-meter]').forEach(function (node) {
-						node.style.width = Math.max(0, Math.min(100, Number(data.value))) + '%';
+						const value = Math.max(0, Math.min(100, Number(data.value)));
+						node.style.width = value + '%';
+						const meter = node.closest('[role="meter"]');
+						if (meter) meter.setAttribute('aria-valuenow', String(value));
 					});
 				})
 				.catch(function () {
