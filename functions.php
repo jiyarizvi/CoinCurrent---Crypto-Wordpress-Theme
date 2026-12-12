@@ -100,6 +100,8 @@ function cc_theme_setup() {
 }
 add_action( 'after_setup_theme', 'cc_theme_setup' );
 
+require_once get_template_directory() . '/inc/editorial.php';
+
 /**
  * Enqueue assets.
  */

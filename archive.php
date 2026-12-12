@@ -30,7 +30,7 @@ get_header();
 				the_post();
 
 				get_template_part(
-					'template-parts/cards/news',
+					'template-parts/cards/content',
 					'card'
 				);
 

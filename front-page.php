@@ -86,9 +86,11 @@ $used_ids = array();
 				<section class="cc-card cc-widget-card cc-newsletter-card">
 					<h2><?php esc_html_e( 'Stay ahead of the market', 'coincurrent' ); ?></h2>
 					<p><?php esc_html_e( 'Get essential crypto news and analysis in your inbox.', 'coincurrent' ); ?></p>
-					<a class="cc-button" href="<?php echo esc_url( get_theme_mod( 'cc_newsletter_url', home_url( '/newsletter/' ) ) ); ?>">
-						<?php esc_html_e( 'Join the newsletter', 'coincurrent' ); ?> →
-					</a>
+					<?php if ( get_theme_mod( 'cc_mailerlite_form_id', '' ) ) : ?>
+						<?php echo cc_mailerlite_embed(); ?>
+					<?php else : ?>
+						<a class="cc-button" href="<?php echo esc_url( get_theme_mod( 'cc_newsletter_url', home_url( '/newsletter/' ) ) ); ?>"><?php esc_html_e( 'Join the newsletter', 'coincurrent' ); ?> →</a>
+					<?php endif; ?>
 				</section>
 
 				<section class="cc-card cc-widget-card">
@@ -126,7 +128,7 @@ $used_ids = array();
 				while ( $latest_query->have_posts() ) :
 					$latest_query->the_post();
 					$used_ids[] = get_the_ID();
-					get_template_part( 'template-parts/content', 'card' );
+					get_template_part( 'template-parts/cards/content', 'card' );
 				endwhile;
 			else :
 				echo '<p class="cc-empty-state">' . esc_html__( 'More news will appear here as articles are published.', 'coincurrent' ) . '</p>';
@@ -162,7 +164,7 @@ $used_ids = array();
 				while ( $feed_query->have_posts() ) :
 					$feed_query->the_post();
 					$used_ids[] = get_the_ID();
-					get_template_part( 'template-parts/content', 'market-row' );
+					get_template_part( 'template-parts/cards/content', 'market-row' );
 				endwhile;
 			else :
 				echo '<p class="cc-empty-state">' . esc_html__( 'Market updates will appear here as articles are published.', 'coincurrent' ) . '</p>';

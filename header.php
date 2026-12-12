@@ -15,12 +15,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 <header class="cc-site-header">
 	<div class="cc-container cc-header-inner">
-		<a class="cc-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php esc_attr_e( 'CoinCurrent home', 'coincurrent' ); ?>">
+		<a class="cc-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php esc_attr_e( 'The Coin Gazette home', 'coincurrent' ); ?>">
 			<?php if ( has_custom_logo() ) : ?>
 				<?php the_custom_logo(); ?>
 			<?php else : ?>
 				<span class="cc-brand-mark" aria-hidden="true">C</span>
-				<span class="cc-brand-name">CoinCurrent</span>
+				<span class="cc-brand-name">The Coin Gazette</span>
 			<?php endif; ?>
 		</a>
 
