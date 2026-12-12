@@ -9,9 +9,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<div class="cc-footer-brand">
 				<a class="cc-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>">
 					<span class="cc-brand-mark" aria-hidden="true">C</span>
-					<span class="cc-brand-name">CoinCurrent</span>
+					<span class="cc-brand-name">The Coin Gazette</span>
 				</a>
-				<p><?php esc_html_e( 'Clear-eyed news and market intelligence for the digital asset economy.', 'coincurrent' ); ?></p>
+				<p><?php esc_html_e( 'Independent digital asset news, market analysis, and blockchain reporting.', 'coincurrent' ); ?></p>
 			</div>
 
 			<?php
