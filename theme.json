@@ -3,12 +3,12 @@
   "version": 3,
   "settings": {
     "appearanceTools": true,
-    "color": {
+    "accent-color": #4867f2;
       "custom": true
     },
     "layout": {
       "contentSize": "800px",
-      "wideSize": "1280px"
+      "wideSize": "1480px"
     },
     "typography": {
       "customLineHeight": true,
