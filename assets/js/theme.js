@@ -24,7 +24,7 @@
 
 		const toggle = document.querySelector('[data-cc-theme-toggle]');
 		const savedTheme = window.localStorage.getItem('cc-theme');
-		if (savedTheme === 'dark') document.body.classList.add('cc-dark');
+		if (savedTheme !== 'light') document.body.classList.add('cc-dark');
 
 		if (toggle) {
 			toggle.setAttribute('aria-pressed', String(document.body.classList.contains('cc-dark')));
