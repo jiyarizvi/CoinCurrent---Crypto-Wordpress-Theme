@@ -587,9 +587,9 @@ body.cc-dark .cc-section-heading > a { color: #7ec4fa; }
    The Coin Gazette — Market Terminal editorial system
    ========================================================================== */
 :root {
-	--cc-primary: #a6c83a;
-	--cc-primary-dark: #8ba92c;
-	--cc-accent: #c2ed55;
+	--cc-primary: #333dee;
+	--cc-primary-dark: #252fc7;
+	--cc-accent: #55DBDB;
 	--cc-bg: #0b1110;
 	--cc-card: #141d1b;
 	--cc-surface: #1b2823;
